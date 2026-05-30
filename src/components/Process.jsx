@@ -1,4 +1,3 @@
-// Process.jsx — Chekku extraction process steps
 import useScrollReveal from '../hooks/useScrollReveal'
 import { processSteps } from '../data/content'
 
@@ -10,18 +9,15 @@ export default function Process() {
   return (
     <section id="process" style={s.section}>
       <div className="container">
-
         <div ref={headerRef} className="reveal text-center">
           <div className="section-label">How We Make It</div>
           <h2 className="section-title">The Sacred <em>Chekku</em> Process</h2>
-          <p className="section-desc">
-            Our traditional wooden cold-press extracts oil the way nature intended — slowly, gently, purely.
-          </p>
+          <p className="section-desc">Our traditional wooden cold-press extracts oil the way nature intended — slowly, gently, purely.</p>
         </div>
 
-        <div style={s.grid}>
+        {/* CSS class handles 2-col → 1-col */}
+        <div className="process-grid">
 
-          {/* Video */}
           <div ref={videoRef} className="reveal-left" style={s.videoWrap}>
             <video autoPlay muted loop playsInline style={s.video}>
               <source src="/images/video-process.mp4" type="video/mp4" />
@@ -35,7 +31,6 @@ export default function Process() {
             </div>
           </div>
 
-          {/* Steps */}
           <div ref={stepsRef} className="reveal-right" style={s.steps}>
             {processSteps.map((step, i) => (
               <div key={step.num}>
@@ -58,8 +53,7 @@ export default function Process() {
 }
 
 const s = {
-  section:      { padding:'120px 0', background:'var(--cream)' },
-  grid:         { display:'grid', gridTemplateColumns:'1fr 1fr', gap:80, alignItems:'center', marginTop:60 },
+  section:      { padding:'80px 0', background:'var(--cream)' },
   videoWrap:    { position:'relative', borderRadius:'var(--radius-lg)', overflow:'hidden', boxShadow:'var(--shadow-lg)', aspectRatio:'4/3' },
   video:        { width:'100%', height:'100%', objectFit:'cover' },
   videoOverlay: { position:'absolute', inset:0, background:'linear-gradient(to top,rgba(28,16,8,.7) 0%,transparent 60%)', display:'flex', alignItems:'flex-end', padding:32 },

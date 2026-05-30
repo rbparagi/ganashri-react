@@ -1,4 +1,3 @@
-// WhyUs.jsx — 6 reason cards
 import useScrollReveal from '../hooks/useScrollReveal'
 import { whyCards } from '../data/content'
 
@@ -22,7 +21,8 @@ export default function WhyUs() {
           <div className="section-label">Why Ganashri</div>
           <h2 className="section-title">Every Reason to <em>Choose Pure</em></h2>
         </div>
-        <div style={s.grid}>
+        {/* CSS class handles 3-col → 2-col → 1-col */}
+        <div className="why-grid">
           {whyCards.map((c) => <WhyCard key={c.title} card={c} />)}
         </div>
       </div>
@@ -31,10 +31,9 @@ export default function WhyUs() {
 }
 
 const s = {
-  section: { padding:'100px 0', background:'var(--cream-dark)' },
-  grid:    { display:'grid', gridTemplateColumns:'repeat(3,1fr)', gap:32, marginTop:60 },
-  card:    { background:'var(--white)', borderRadius:'var(--radius-lg)', padding:'44px 36px', borderBottom:'4px solid transparent', transition:'all .4s ease', boxShadow:'0 4px 24px rgba(44,26,14,.06)', cursor:'default' },
-  icon:    { width:64, height:64, background:'linear-gradient(135deg,var(--gold),var(--gold-light))', borderRadius:20, display:'flex', alignItems:'center', justifyContent:'center', fontSize:28, marginBottom:24, boxShadow:'0 8px 24px var(--gold-glow)', transition:'transform .3s ease' },
-  title:   { fontFamily:"'Playfair Display',serif", fontSize:'1.3rem', fontWeight:700, color:'var(--brown)', marginBottom:12 },
+  section: { padding:'80px 0', background:'var(--cream-dark)' },
+  card:    { background:'var(--white)', borderRadius:'var(--radius-lg)', padding:'36px 28px', borderBottom:'4px solid transparent', transition:'all .4s ease', boxShadow:'0 4px 24px rgba(44,26,14,.06)' },
+  icon:    { width:64, height:64, background:'linear-gradient(135deg,var(--gold),var(--gold-light))', borderRadius:20, display:'flex', alignItems:'center', justifyContent:'center', fontSize:28, marginBottom:24, boxShadow:'0 8px 24px var(--gold-glow)' },
+  title:   { fontFamily:"'Playfair Display',serif", fontSize:'1.2rem', fontWeight:700, color:'var(--brown)', marginBottom:12 },
   desc:    { fontSize:'.88rem', color:'var(--brown-mid)', lineHeight:1.75 },
 }
