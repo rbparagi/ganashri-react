@@ -1,0 +1,115 @@
+/* ============================================================
+   GANASHRI — Global Styles
+   File: src/styles/globals.css
+   ← Edit :root to change brand colours / fonts sitewide
+============================================================ */
+
+/* ── 1. CSS VARIABLES (Brand Tokens) ── */
+:root {
+  --gold:       #C8960C;
+  --gold-light: #F5C842;
+  --gold-dark:  #8B6200;
+  --gold-glow:  rgba(200,150,12,0.35);
+  --green:      #1E4D0F;
+  --cream:      #FFF8E7;
+  --cream-dark: #F5EACD;
+  --brown:      #2C1A0E;
+  --brown-mid:  #5C3D1E;
+  --white:      #FFFFFF;
+  --shadow:     0 20px 60px rgba(44,26,14,0.18);
+  --shadow-lg:  0 40px 100px rgba(44,26,14,0.25);
+  --radius:     16px;
+  --radius-lg:  28px;
+  --ease:       cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── 2. Reset ── */
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+html  { scroll-behavior:smooth; font-size:16px; }
+body  { font-family:'Inter',sans-serif; background:var(--cream); color:var(--brown); overflow-x:hidden; line-height:1.6; }
+img   { max-width:100%; display:block; }
+a     { text-decoration:none; color:inherit; }
+
+/* ── 3. Scrollbar ── */
+::-webkit-scrollbar       { width:6px; }
+::-webkit-scrollbar-track { background:var(--cream-dark); }
+::-webkit-scrollbar-thumb { background:var(--gold); border-radius:3px; }
+
+/* ── 4. Keyframes ── */
+@keyframes fadeUp        { from{opacity:0;transform:translateY(30px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn        { from{opacity:0} to{opacity:1} }
+@keyframes heroZoom      { from{transform:scale(1.05)} to{transform:scale(1.12)} }
+@keyframes pulse         { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.5)} }
+@keyframes marquee       { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+@keyframes scrollLine    { 0%{transform:scaleY(0);transform-origin:top} 50%{transform:scaleY(1);transform-origin:top} 51%{transform:scaleY(1);transform-origin:bottom} 100%{transform:scaleY(0);transform-origin:bottom} }
+@keyframes ringPhone     { 0%,90%,100%{transform:rotate(0)} 92%{transform:rotate(-12deg)} 94%{transform:rotate(12deg)} 96%{transform:rotate(-8deg)} 98%{transform:rotate(8deg)} }
+@keyframes floatParticle { 0%{transform:translateY(100vh) scale(0);opacity:0} 10%{opacity:.6} 90%{opacity:.3} 100%{transform:translateY(-10vh) scale(1);opacity:0} }
+
+/* ── 5. Scroll Reveal ── */
+.reveal,.reveal-left,.reveal-right {
+  opacity:0;
+  transition:opacity .7s var(--ease), transform .7s var(--ease);
+}
+.reveal      { transform:translateY(40px); }
+.reveal-left { transform:translateX(-40px); }
+.reveal-right{ transform:translateX(40px); }
+.reveal.visible,.reveal-left.visible,.reveal-right.visible {
+  opacity:1; transform:translate(0);
+}
+
+/* ── 6. Shared Layout ── */
+.container {
+  max-width:1200px;
+  margin:0 auto;
+  padding:0 48px;
+}
+.text-center { text-align:center; }
+.text-center .section-desc { margin:0 auto; }
+
+.section-label {
+  display:inline-flex;
+  align-items:center;
+  gap:12px;
+  font-size:.72rem;
+  font-weight:700;
+  letter-spacing:3px;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:16px;
+}
+.section-label::before,.section-label::after {
+  content:'';height:1px;width:32px;background:var(--gold);opacity:.5;
+}
+.section-title {
+  font-family:'Playfair Display',serif;
+  font-size:clamp(2rem,4vw,3.2rem);
+  font-weight:900;
+  line-height:1.15;
+  color:var(--brown);
+  margin-bottom:20px;
+}
+.section-title em { color:var(--gold); font-style:italic; }
+.section-desc  { font-size:1rem; color:var(--brown-mid); max-width:560px; line-height:1.8; }
+
+/* ── 7. Buttons ── */
+.btn-primary {
+  display:inline-flex; align-items:center; gap:10px;
+  background:linear-gradient(135deg,var(--gold),var(--gold-light));
+  color:var(--brown); padding:16px 36px; border-radius:50px;
+  font-weight:700; font-size:.95rem; letter-spacing:.5px;
+  transition:all .3s var(--ease); box-shadow:0 8px 32px var(--gold-glow);
+}
+.btn-primary:hover { transform:translateY(-3px); box-shadow:0 16px 48px rgba(200,150,12,.5); }
+
+.btn-secondary {
+  display:inline-flex; align-items:center; gap:10px;
+  color:var(--white); border:1.5px solid rgba(255,255,255,.35);
+  padding:16px 36px; border-radius:50px;
+  font-weight:500; font-size:.95rem;
+  transition:all .3s var(--ease); backdrop-filter:blur(8px);
+}
+.btn-secondary:hover { border-color:var(--gold-light); color:var(--gold-light); transform:translateY(-3px); }
+
+@media(max-width:768px) {
+  .container { padding:0 24px; }
+}
